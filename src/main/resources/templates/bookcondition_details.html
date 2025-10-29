@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Book Conditions</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+thead {
+    background-color: #f2f2f2;
+}
+
+th {
+    background-color: #4caf50;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e0e0e0;
+}
+
+button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+    </style>
+</head>
+<body>
+    <h1>All Book Conditions</h1>
+    <table border="1" th:if="${bookConditions != null}">
+        <thead>
+            <tr>
+                <th>Ranks</th>
+                <th>Description</th>
+                <th>Full Description</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the list of book conditions -->
+            <tr th:each="bookCondition : ${bookConditions}">
+                <td th:text="${bookCondition.ranks}"></td>
+                <td th:text="${bookCondition.description}"></td>
+                <td th:text="${bookCondition.fullDescription}"></td>
+                <td th:text="${bookCondition.price}"></td>
+                <!-- Button to redirect to update page -->
+                <td><a th:href="@{/api/bookconditions/update/{ranks}(ranks=${bookCondition.ranks})}"><button>Update Details</button></a></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

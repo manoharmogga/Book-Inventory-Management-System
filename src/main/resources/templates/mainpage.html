@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	  <meta charset="UTF-8">
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	  <title>Book Inventory Management</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-image: url('back.png'); /* Replace with your image URL */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      background-image: url('https://images.pond5.com/stack-books-blue-background-4k-footage-086110359_prevstill.jpeg');
+    }
+
+    #container {
+      background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out; /* Fade-in animation */
+    }
+
+    #heading {
+      font-size: 24px;
+      margin-top: 20px;
+      animation: scaleIn 1s ease-in-out; /* Scale-in animation for the heading */
+    }
+
+    .button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      transition: background-color 0.3s, transform 0.3s;
+      text-decoration: none; /* Remove default anchor text decoration */
+      display: inline-block; /* Make sure it respects margin and padding */
+    }
+
+    #BookCondition {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #BookReview {
+      background-color: #008CBA;
+      color: white;
+    }
+
+    #BookInventory {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .button:hover {
+      background-color: #555;
+      transform: scale(1.05); /* Scale-up effect on hover */
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <h1 id="heading">BOOK INVENTORY MANAGEMENT</h1>
+    
+     <a class="button" id="BookCondition" th:href="@{/api/bookconditiondetails}">BookCondition</a>
+    <a class="button" id="BookReview" th:href="@{/api/bookreviewdetails}">BookReview</a>
+    <a class="button" id="BookInventory" th:href="@{/api/bookinventorydetails}">BookInventory</a>
+
+  </div>
+
+</body>
+</html>

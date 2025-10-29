@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Condition Posted</title>
+    <style>
+body {
+    background-color: #f5f5f5;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    padding-right: 100px;
+}
+
+#content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    max-width: 400px;
+    width: 100%;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+strong {
+    color: #4caf50; /* Green color for strong text */
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #4caf50;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.button:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+	</style>
+</head>
+<body>
+        <h1>Book Condition Added Successfully</h1>
+        <div id="content">
+            <p>Ranks: <strong th:text="${bookCondition.ranks}"></strong></p>
+            <p>Description: <strong th:text="${bookCondition.description}"></strong></p>
+            <p>Full Description: <strong th:text="${bookCondition.fullDescription}"></strong></p>
+            <p>Price: <strong th:text="${bookCondition.price}"></strong></p>
+            <a class="button" id="CompletedTasks" th:href="@{/api/mainpage}">Back To MainPage</a>
+
+        </div>
+</body>
+</html>

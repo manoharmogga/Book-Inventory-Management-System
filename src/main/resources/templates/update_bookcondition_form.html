@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Book Condition</title>
+    <link rel="stylesheet" th:href="@{/css/bookcondition.css}" />
+    <style>
+        body {
+            background-image: url('');
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+            background-image: url('https://assets.brightspot.abebooks.a2z.com/dims4/default/7030a46/2147483647/strip/false/crop/600x338+0+14/resize/1200x675!/quality/90/?url=http%3A%2F%2Fabebooks-brightspot.s3.us-west-2.amazonaws.com%2F44%2Fa9%2Fe59ce0274b6396b22ea41fcbb1cf%2Fbook-conditions.jpg');
+        }
+
+        h1 {
+            text-align: center;
+            color:aliceblue;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 15%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Update Book Condition</h1>
+    <form th:action="@{/api/bookconditions/update}" method="post" th:object="${bookCondition}">
+        <label for="ranks">Ranks:</label>
+        <input type="text" id="ranks" name="ranks" th:field="*{ranks}" required><br><br>
+        <label for="description">Description:</label>
+        <input type="text" id="description" name="description" th:field="*{description}" required><br><br>
+        <label for="fullDescription">Full Description:</label>
+        <input type="text" id="fullDescription" name="fullDescription" th:field="*{fullDescription}" required><br><br>
+        <label for="price">Price:</label>
+        <input type="text" id="price" name="price" th:field="*{price}" required><br><br>
+        <button type="submit">Update Book Condition</button>
+    </form>
+    <a th:href="@{/api/bookconditiondetails}"><button>Back to Book Conditions</button></a>
+</body>
+
+</html>

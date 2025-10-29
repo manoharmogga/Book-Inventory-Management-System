@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Success</title>
+    <style>
+        /* Add your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        strong {
+            color: #4caf50; /* Set the color for strong elements */
+        }
+
+        a {
+            color: #2196F3; /* Set the color for links */
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Updated Book Inventory Successfully</h1>
+        <!-- Display updated details -->
+        <p>Inventory ID: <strong th:text="${updatedInventory.inventoryID}"></strong></p>
+        <p>Book Title: <strong th:text="${updatedInventory.book.title}"></strong></p>
+        <p>Book Condition: <strong th:text="${updatedInventory.bookCondition.description}"></strong></p>
+        <p>Purchased: <strong th:text="${updatedInventory.purchased}"></strong></p>
+        <a th:href="@{/api/bookinventorydetails/all}">Back to Book Inventories</a>
+    </div>
+</body>
+</html>

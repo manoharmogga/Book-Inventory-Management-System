@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Book Inventory</title>
+    <style>
+      body {
+    background-color: #f8f8f8;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    max-width: 400px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+checkbox {
+    margin-bottom: 16px;
+}
+
+
+    </style>
+</head>
+<body>
+    <h1>Update Book Inventory</h1>
+    <form method="post" th:action="@{/api/bookinventory/updated}">
+        <label for="inventoryID">Inventory ID:</label>
+        <input type="number" id="inventoryID" name="inventoryID" th:value="${inventory.inventoryID}" readonly><br>
+
+        <label for="bookTitle">Book Title:</label>
+        <input type="text" id="bookTitle" name="book.title" th:value="${inventory.book.title}" required><br>
+
+        <label for="bookCondition">Book Condition:</label>
+        <input type="text" id="bookCondition" name="bookCondition.description" th:value="${inventory.bookCondition.description}" required><br>
+
+        <label for="purchased">Purchased:</label>
+        <input type="checkbox" id="purchased" name="purchased" th:checked="${inventory.purchased}"><br>
+
+        <button type="submit">Update</button>
+    </form>
+</body>
+</html>

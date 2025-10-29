@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}" />
+</head>
+<body>
+    <h1>Welcome, <span th:text="${#authentication.name}"></span>!</h1>
+    <div>
+        <button onclick="location.href='/bookcondition'">Book Condition</button>
+        <button onclick="location.href='/bookreview'">Book Review</button>
+        <button onclick="location.href='/bookinventory'">Book Inventory</button>
+    </div>
+</body>
+</html>

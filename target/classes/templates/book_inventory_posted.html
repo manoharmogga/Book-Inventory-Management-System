@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Book Inventory Display</title>
+    <link rel="stylesheet" th:href="@{/css/bookinventory.css}" />
+</head>
+
+<body>
+    <h1>Book Inventory Display Form</h1>
+    <form th:object="${inventory}">
+        <!-- Displaying user-entered data from the previous form -->
+        <p>Inventory ID: <strong th:text="${inventory.inventoryID}"></strong></p>
+        <p>ISBN: <strong th:text="${inventory.book.ISBN}"></strong></p>
+        <p>Ranks: <strong th:text="${inventory.bookCondition.ranks}"></strong></p>
+        <p>Purchased: <strong th:text="${inventory.purchased}"></strong></p>
+
+        <a class="button" id="CompletedTasks" th:href="@{/api/mainpage}">Back To MainPage</a>
+    </form>
+</body>
+
+</html>

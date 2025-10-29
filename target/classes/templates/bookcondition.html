@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	  <meta charset="UTF-8">
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	  <title>Book Condition Block</title>  
+	  <link rel="stylesheet" th:href="@{/css/book.css}" />
+
+  <style>
+    /* Your existing styles */
+    /* Additional styles for this specific page */
+    /* Add any specific styles for this page */
+   /*<a class="button" id="RetrieveData" th:href="@{/api/bookconditiondetailsbyrank}">Retrieve Data</a>*/
+	/*<a class="button" id="UpdateData" th:href="@{/api/bookconditionsupdate}">Update Data</a>*/
+
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1 id="heading">BOOK CONDITION</h1>
+<a class="button" id="RetrieveData" th:href="@{/api/bookconditions/all}">Retrieve Data</a>
+    <a class="button" id="CreateData" th:href="@{/api/postBookCondition}">Create Data</a>
+    <a class="button" id="CompletedTasks" th:href="@{/api/mainpage}">Completed Tasks</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Book Inventory Input</title>
+    <link rel="stylesheet" th:href="@{/css/bookinventory.css}" />
+</head>
+
+<body>
+    <h1>Book Inventory Create Form</h1>
+    <form th:action="@{/api/inventory/display}" method="post" th:object="${inventory}">
+		<label for="inventoryID">Inventory ID:</label>
+        <input type="number" id="inventoryID" name="inventoryID" th:value="${inventory.inventoryID}" required><br>
+        
+        <label for="isbn">ISBN:</label>
+        <input type="text" id="isbn" name="book.ISBN" th:field="*{book.ISBN}" required><br><br>
+
+        <label for="ranks">Ranks:</label>
+        <input type="number" id="ranks" name="bookCondition.ranks" th:field="*{bookCondition.ranks}" required><br><br>
+
+        <label for="purchased">Purchased:</label>
+        <input type="checkbox" id="purchased" name="purchased" th:checked="${inventory.purchased}"><br><br>
+
+        <button type="submit">Submit Input</button>
+    </form>
+</body>
+
+</html>

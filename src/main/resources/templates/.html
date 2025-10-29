@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Condition Posted</title>
+</head>
+<body>
+    <div align="center">
+        <h1>Book Condition Details By Rank Retrieved Successfully</h1>
+        <div>
+                <table border="1" th:if="${bookCondition != null}">
+        <thead>
+            <tr>
+                <th>Ranks</th>
+                <th>Description</th>
+                <th>Full Description</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td th:text="${bookCondition.ranks}"></td>
+                <td th:text="${bookCondition.description}"></td>
+                <td th:text="${bookCondition.fullDescription}"></td>
+                <td th:text="${bookCondition.price}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+        </div>
+    </div>
+</body>
+</html>
